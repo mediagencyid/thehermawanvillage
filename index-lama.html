@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Hermawan Village | Hunian Mewah Kediri</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* --- 1. COLOR PALETTE & GLOBAL FONTS --- */
+        :root {
+            --emerald-dark: #0b251e;
+            --emerald-light: #163a30;
+            --gold-accent: #c5a059;     /* Warna Emas Utama */
+            --gold-pale: #e2dcc8;       /* Warna Cream (Pengganti Putih Biasa) */
+            --gold-muted: #bda776;      /* Warna Emas Pudar (Pengganti Abu-abu) */
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--emerald-dark);
+            color: var(--gold-pale); /* Default text color jadi Cream, bukan abu gelap */
+            overflow-x: hidden;
+        }
+
+        /* Override Font Bawaan Bootstrap yang "Mendhem" */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff; /* Judul selalu Putih bersih */
+        }
+        
+        p {
+            color: var(--gold-pale); /* Paragraf jadi cream terang */
+            opacity: 0.9;
+        }
+
+        /* Memaksa text-muted (biasanya abu gelap) jadi Emas Pudar */
+        .text-muted {
+            color: var(--gold-muted) !important; 
+        }
+        
+        /* Memaksa text-warning (biasanya kuning ngejreng) jadi Emas Elegan */
+        .text-warning {
+            color: var(--gold-accent) !important;
+        }
+
+        /* --- 2. COMPONENTS --- */
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(11, 37, 30, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.2);
+            padding: 15px 0;
+        }
+        .navbar-brand img { max-height: 45px; width: auto; }
+        .nav-link {
+            color: var(--gold-pale) !important;
+            margin: 0 10px;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .nav-link:hover { color: var(--gold-accent) !important; }
+
+        /* Buttons */
+        .btn-gold {
+            background-color: var(--gold-accent);
+            color: var(--emerald-dark);
+            font-weight: 600;
+            border-radius: 2px;
+            padding: 10px 25px;
+            border: none;
+            transition: all 0.3s;
+        }
+        .btn-gold:hover {
+            background-color: #d6b675; /* Sedikit lebih terang saat hover */
+            color: var(--emerald-dark);
+            transform: translateY(-2px);
+        }
+        .btn-outline-gold {
+            border: 1px solid var(--gold-accent);
+            color: var(--gold-accent);
+            border-radius: 2px;
+            padding: 10px 25px;
+            background: transparent;
+            transition: all 0.3s;
+        }
+        .btn-outline-gold:hover {
+            background-color: var(--gold-accent);
+            color: var(--emerald-dark);
+        }
+
+        /* Floating Buttons */
+        .floating-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .btn-float {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+        .btn-float:hover { transform: scale(1.1); }
+        .btn-wa-float { background-color: #25D366; color: white; }
+        .btn-top-float { background-color: var(--gold-accent); color: var(--emerald-dark); display: none; }
+
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(11, 37, 30, 0.5), rgba(11, 37, 30, 0.7)), url('https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2075&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            padding-top: 60px;
+        }
+        .hero-title { font-size: 3.5rem; color: var(--gold-accent); line-height: 1.2; }
+
+        /* Feature Bar */
+        .feature-bar {
+            background-color: var(--emerald-light);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            padding: 30px 0;
+            margin-top: -60px;
+            position: relative;
+            z-index: 10;
+            border-radius: 4px;
+        }
+        
+        /* General Layout */
+        .section-title {
+            color: var(--gold-accent);
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        .section-title::after {
+            content: ""; display: block; width: 60px; height: 2px;
+            background: var(--gold-accent); margin: 15px auto;
+        }
+        
+        /* Cards */
+        .card-custom {
+            background-color: var(--emerald-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+            transition: transform 0.3s;
+        }
+        .card-custom:hover { transform: translateY(-5px); border-color: var(--gold-accent); }
+        
+        /* --- NEW: FACILITY GALLERY STYLES --- */
+        .facility-card {
+            position: relative;
+            border-radius: 6px;
+            overflow: hidden;
+            height: 300px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+        }
+        .facility-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .facility-card:hover img {
+            transform: scale(1.1);
+        }
+        .facility-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(11, 37, 30, 0.95), transparent);
+            padding: 20px;
+            border-top: 1px solid rgba(197, 160, 89, 0.3);
+        }
+        
+        /* Social Icons */
+        .social-link {
+            color: var(--gold-accent);
+            font-size: 1.5rem;
+            margin-right: 20px;
+            transition: color 0.3s;
+        }
+        .social-link:hover { color: white; }
+
+        /* Form Elements (High Contrast) */
+        .form-control, .form-select {
+            background-color: rgba(255,255,255,0.08); /* Sedikit lebih terang */
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            color: white !important; /* Input text putih */
+            padding: 12px;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: rgba(255,255,255,0.15);
+            border-color: var(--gold-accent);
+            color: white;
+            box-shadow: none;
+        }
+        /* Placeholder color correction */
+        .form-control::placeholder { color: rgba(255,255,255,0.6); }
+        option { background-color: var(--emerald-dark); color: white; }
+
+        /* --- 3. RESPONSIVE FIX (Proportionality) --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.2rem; } /* Font judul HP pas, tidak kegedean */
+            .feature-bar { margin-top: 20px; }
+            .feature-item { 
+                border-right: none !important; 
+                border-bottom: 1px solid rgba(197, 160, 89, 0.2); 
+                padding-bottom: 15px; 
+                margin-bottom: 15px; 
+            }
+            .feature-item:last-child { border-bottom: none; margin-bottom: 0; }
+            .navbar-brand span { font-size: 0.9rem !important; }
+            .floating-container { right: 20px; bottom: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+                <img src="https://picture.rumah123.com/r123-images/1080x720-fit/customer/1888413/ebd9f9e13a98201965e98013e7196dd6.png?noWatermark" alt="Logo">
+                <span style="font-family: 'Playfair Display', serif; color: var(--gold-accent); font-size: 1.1rem; letter-spacing: 1px;">THE HERMAWAN VILLAGE</span>
+            </a>
+            <button class="navbar-toggler navbar-dark" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#residences">Tipe Rumah</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#facilities">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="floating-container">
+        <a href="#home" id="btnBackToTop" class="btn-float btn-top-float" title="Kembali ke atas">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+        <a href="https://wa.me/6281269001900?text=Halo%20Admin,%20saya%20tertarik%20info%20The%20Hermawan%20Village" class="btn-float btn-wa-float" target="_blank" title="Chat WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <section id="home" class="hero-section text-center">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h1 class="hero-title fw-bold mb-3">Kemewahan Hidup <br>di Tengah Alam</h1>
+                    <p class="lead mb-4">
+                        Exclusive Gated Community in East Java. Nikmati view sawah dan sungai yang menenangkan langsung dari jendela rumah Anda.
+                    </p>
+                    <div class="d-flex flex-column flex-sm-row justify-content-center gap-3">
+                        <a href="#contact" class="btn btn-gold">Jadwalkan Survey</a>
+                        <a href="#about" class="btn btn-outline-gold">Pelajari Lebih Lanjut</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="feature-bar shadow">
+            <div class="row text-center g-0">
+                <div class="col-md-4 feature-item border-end border-secondary">
+                    <i class="bi bi-geo-alt fs-2 text-warning"></i>
+                    <h5 style="color:white;">Lokasi Strategis</h5>
+                    <small class="text-muted">Ngasem, Kediri</small>
+                </div>
+                <div class="col-md-4 feature-item border-end border-secondary">
+                    <i class="bi bi-tree fs-2 text-warning"></i>
+                    <h5 style="color:white;">Nuansa Alam</h5>
+                    <small class="text-muted">View Sawah & Sungai</small>
+                </div>
+                <div class="col-md-4 feature-item">
+                    <i class="bi bi-shield-check fs-2 text-warning"></i>
+                    <h5 style="color:white;">Keamanan 24 Jam</h5>
+                    <small class="text-muted">One Gate System</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section id="about" class="py-5 my-md-5">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow border border-secondary" alt="Interior Mewah">
+                </div>
+                <div class="col-lg-6 ps-lg-5">
+                    <h4 class="text-warning text-uppercase mb-3 small fw-bold" style="letter-spacing: 2px;">Tentang Kami</h4>
+                    <h2 class="display-6 mb-4 text-white">Harmoni Alam & <span style="color: var(--gold-accent);">Kenyamanan Modern</span></h2>
+                    <p class="text-muted mb-4" style="font-size: 1.1rem;">
+                        "The Hermawan Village dibangun di tengah lanskap alam seperti sawah dan sungai, menyajikan hunian yang tak hanya berupa nilai properti tetapi juga view alam yang mempesona."
+                    </p>
+                    <ul class="list-unstyled text-light">
+                        <li class="mb-3 d-flex"><i class="bi bi-check-circle-fill text-warning me-3"></i> <span>Desain Modern Kontemporer</span></li>
+                        <li class="mb-3 d-flex"><i class="bi bi-check-circle-fill text-warning me-3"></i> <span>Lingkungan Asri & Sejuk</span></li>
+                        <li class="mb-3 d-flex"><i class="bi bi-check-circle-fill text-warning me-3"></i> <span>Akses Mudah ke Pusat Kota Kediri</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="residences" class="py-5">
+        <div class="container">
+            <h2 class="section-title">Pilihan Unit Eksklusif</h2>
+            <div class="row g-4 mb-5">
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 d-flex flex-column">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Tipe Deluxe">
+                        <div class="card-body p-4 flex-grow-1">
+                            <h4 class="card-title text-white">Type Emerald</h4>
+                            <p class="text-muted small mb-3">LT 90m² / LB 45m²</p>
+                            <div class="d-flex justify-content-between text-white-50 mb-3 small border-top border-secondary pt-3">
+                                <span><i class="bi bi-door-closed text-warning"></i> 2 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 1 KM</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 p-4 pt-0">
+                            <a href="type-emerald.html" class="btn btn-outline-gold w-100">Lihat Detail Unit</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 border border-warning d-flex flex-column">
+                        <div class="position-absolute top-0 end-0 bg-warning text-dark px-3 py-1 fw-bold shadow">Favorite</div>
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Tipe Executive">
+                        <div class="card-body p-4 flex-grow-1">
+                            <h4 class="card-title text-white">Type Sapphire</h4>
+                            <p class="text-muted small mb-3">LT 105m² / LB 60m²</p>
+                            <div class="d-flex justify-content-between text-white-50 mb-3 small border-top border-secondary pt-3">
+                                <span><i class="bi bi-door-closed text-warning"></i> 3 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 2 KM</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 p-4 pt-0">
+                            <a href="type-sapphire.html" class="btn btn-gold w-100">Lihat Detail Unit</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-custom h-100 d-flex flex-column">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop" class="card-img-top" alt="Tipe Luxury">
+                        <div class="card-body p-4 flex-grow-1">
+                            <h4 class="card-title text-white">Type Diamond</h4>
+                            <p class="text-muted small mb-3">LT 120m² / LB 90m²</p>
+                            <div class="d-flex justify-content-between text-white-50 mb-3 small border-top border-secondary pt-3">
+                                <span><i class="bi bi-door-closed text-warning"></i> 4 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 3 KM</span>
+                            </div>
+                        </div>
+                        <div class="card-footer bg-transparent border-0 p-4 pt-0">
+                            <a href="type-diamond.html" class="btn btn-outline-gold w-100">Lihat Detail Unit</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <a href="properties.html" class="btn btn-link text-warning text-decoration-none">
+                    Lihat Katalog Lengkap <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="facilities" class="py-5" style="background-color: var(--emerald-light);">
+        <div class="container">
+            <h2 class="section-title">Fasilitas Premium</h2>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="facility-card shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?q=80&w=2070&auto=format&fit=crop" alt="Main Gate">
+                        <div class="facility-overlay">
+                            <h5 class="text-white mb-1">Main Gate</h5>
+                            <small class="text-warning">Megah & Eksklusif</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="facility-card shadow-lg">
+                        <img src="https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2065&auto=format&fit=crop" alt="Green Park">
+                        <div class="facility-overlay">
+                            <h5 class="text-white mb-1">Green Park</h5>
+                            <small class="text-warning">Taman Hijau Asri</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="facility-card shadow-lg">
+                        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?q=80&w=2070&auto=format&fit=crop" alt="Mosque">
+                        <div class="facility-overlay">
+                            <h5 class="text-white mb-1">Masjid Jami'</h5>
+                            <small class="text-warning">Pusat Ibadah</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="facility-card shadow-lg">
+                        <img src="https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2070&auto=format&fit=crop" alt="Playground">
+                        <div class="facility-overlay">
+                            <h5 class="text-white mb-1">Kids Playground</h5>
+                            <small class="text-warning">Area Bermain Anak</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row mt-5 text-center">
+                <div class="col-6 col-md-3">
+                    <p class="text-muted"><i class="bi bi-wifi text-warning me-2"></i> Free Wifi Area</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <p class="text-muted"><i class="bi bi-camera-video text-warning me-2"></i> CCTV 24 Jam</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <p class="text-muted"><i class="bi bi-shop text-warning me-2"></i> Area Komersial</p>
+                </div>
+                <div class="col-6 col-md-3">
+                    <p class="text-muted"><i class="bi bi-signpost-2 text-warning me-2"></i> Jalan Lebar (8m)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-5" style="background-color: #081a16;">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center mb-4">
+                        <img src="https://picture.rumah123.com/r123-images/1080x720-fit/customer/1888413/ebd9f9e13a98201965e98013e7196dd6.png?noWatermark" alt="Logo" style="height: 40px;" class="me-3">
+                        <h3 class="mb-0 text-warning">The Hermawan Village</h3>
+                    </div>
+                    
+                    <p class="mb-4 text-muted">
+                        Datang dan rasakan langsung suasana asri The Hermawan Village. Tim kami siap membantu Anda menemukan rumah impian dengan penawaran terbaik.
+                    </p>
+                    
+                    <div class="d-flex mb-4">
+                        <i class="bi bi-geo-alt-fill text-warning fs-4 me-3"></i>
+                        <div>
+                            <h6 class="fw-bold text-white mb-1">Alamat Kantor</h6>
+                            <p class="text-muted mb-0 small">
+                                Jl. Jaya Katwang No.247, Karangrejo, <br>
+                                Kec. Ngasem, Kab. Kediri, Jawa Timur 64182
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex mb-4">
+                        <i class="bi bi-telephone-fill text-warning fs-4 me-3"></i>
+                        <div>
+                            <h6 class="fw-bold text-white mb-1">Telepon / WhatsApp</h6>
+                            <p class="text-muted mb-0 small">0812-6900-1900</p>
+                        </div>
+                    </div>
+
+                    <div class="d-flex mb-5">
+                        <i class="bi bi-clock-fill text-warning fs-4 me-3"></i>
+                        <div>
+                            <h6 class="fw-bold text-white mb-1">Jam Operasional</h6>
+                            <p class="text-muted mb-0 small">Buka Setiap Hari <br>Tutup 18:00 WIB</p>
+                        </div>
+                    </div>
+
+                    <div class="border-top border-secondary pt-4">
+                        <h6 class="text-white mb-3">Ikuti Media Sosial Kami</h6>
+                        <div class="d-flex">
+                            <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-tiktok"></i></a>
+                            <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="bg-dark p-4 p-md-5 rounded border border-secondary shadow-lg h-100">
+                        <h4 class="text-white mb-4 text-center">Formulir WhatsApp</h4>
+                        <form id="waForm" onsubmit="sendToWhatsapp(event)">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="text-muted small mb-1">Nama Lengkap</label>
+                                    <input type="text" id="waName" class="form-control" placeholder="Nama Anda" required>
+                                </div>
+                                <div class="col-12">
+                                    <label class="text-muted small mb-1">Keperluan / Informasi</label>
+                                    <select id="waSubject" class="form-select" required>
+                                        <option value="" selected disabled>Pilih Topik...</option>
+                                        <option value="Survey Lokasi">Jadwal Survey Lokasi</option>
+                                        <option value="Simulasi KPR">Pembayaran DP</option>
+                                        <option value="Pricelist & Promo">Info Pricelist & Promo</option>
+                                        <option value="Simulasi KPR">Simulasi KPR</option>
+                                        <option value="Tanya Lainnya">Pertanyaan Lainnya</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <label class="text-muted small mb-1">Pesan Tambahan (Opsional)</label>
+                                    <textarea id="waMessage" class="form-control" rows="3" placeholder="Tulis pesan Anda disini..."></textarea>
+                                </div>
+                                <div class="col-12 mt-4">
+                                    <button type="submit" class="btn btn-gold w-100 py-3">
+                                        <i class="bi bi-whatsapp me-2"></i> Kirim Pesan via WhatsApp
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 border-top border-secondary mt-auto" style="background-color: #05110e;">
+        <div class="container">
+            <p class="text-muted small mb-0">&copy; 2026 The Hermawan Village. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // 1. WhatsApp Logic
+        function sendToWhatsapp(e) {
+            e.preventDefault();
+            const name = document.getElementById('waName').value;
+            const subject = document.getElementById('waSubject').value;
+            const message = document.getElementById('waMessage').value;
+            const phoneNumber = "6281269001900"; 
+            
+            const text = `Halo Admin The Hermawan Village,%0A%0ASaya *${name}*.%0ASaya tertarik mengenai: *${subject}*.%0A%0ACatatan:%0A${message}%0A%0ATerima kasih.`;
+            window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank');
+        }
+
+        // 2. Back to Top Logic
+        const btnBackToTop = document.getElementById("btnBackToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnBackToTop.style.display = "flex"; // Show
+            } else {
+                btnBackToTop.style.display = "none"; // Hide
+            }
+        };
+    </script>
+</body>
+</html>

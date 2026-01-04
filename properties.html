@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tipe Rumah | The Hermawan Village Kediri</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* --- 1. COLOR PALETTE & GLOBAL FONTS --- */
+        :root {
+            --emerald-dark: #0b251e;
+            --emerald-light: #163a30;
+            --gold-accent: #c5a059;
+            --gold-pale: #e2dcc8;
+            --gold-muted: #bda776;
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--emerald-dark);
+            color: var(--gold-pale);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; color: #ffffff; }
+        p { color: var(--gold-pale); opacity: 0.9; }
+        .text-muted { color: var(--gold-muted) !important; }
+        .text-warning { color: var(--gold-accent) !important; }
+
+        /* --- NAVBAR FLUID (FIXED & STABILIZED) --- */
+        .navbar {
+            background-color: rgba(11, 37, 30, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+        }
+        .navbar-brand img { max-height: 50px; width: auto; }
+        .nav-link {
+            color: var(--gold-pale) !important;
+            margin: 0 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--gold-accent) !important; }
+
+        /* --- COMPONENTS --- */
+        .btn-gold {
+            background-color: var(--gold-accent); color: var(--emerald-dark); font-weight: 600;
+            border-radius: 2px; padding: 10px 25px; border: none; transition: all 0.3s;
+        }
+        .btn-gold:hover { background-color: #d6b675; transform: translateY(-2px); }
+        
+        .btn-outline-gold {
+            border: 1px solid var(--gold-accent); color: var(--gold-accent);
+            border-radius: 2px; padding: 10px 25px; background: transparent; transition: all 0.3s;
+        }
+        .btn-outline-gold:hover { background-color: var(--gold-accent); color: var(--emerald-dark); }
+
+        /* Hero Section */
+        .hero-section-properties {
+            background: linear-gradient(rgba(11, 37, 30, 0.7), rgba(11, 37, 30, 0.9)), url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop');
+            background-size: cover; background-position: center;
+            min-height: 50vh; display: flex; align-items: center; justify-content: center; padding-top: 80px;
+        }
+
+        /* Filter Bar */
+        .filter-container {
+            background-color: var(--emerald-light);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            margin-top: -50px;
+            position: relative; z-index: 10;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .form-control, .form-select {
+            background-color: var(--emerald-dark);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            color: white; padding: 12px;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: #1a4238; border-color: var(--gold-accent); color: white; box-shadow: none;
+        }
+
+        /* Cards */
+        .property-card {
+            background-color: var(--emerald-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 6px; overflow: hidden;
+            transition: all 0.3s ease; height: 100%; display: flex; flex-direction: column;
+        }
+        .property-card:hover {
+            transform: translateY(-5px); border-color: var(--gold-accent); box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+        .property-img-wrapper { position: relative; height: 250px; overflow: hidden; }
+        .property-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .property-card:hover .property-img-wrapper img { transform: scale(1.1); }
+        
+        .badge-status {
+            position: absolute; top: 15px; left: 15px; padding: 5px 12px;
+            font-size: 0.75rem; font-weight: 600; text-transform: uppercase; border-radius: 2px; z-index: 2;
+        }
+        .bg-gold { background-color: var(--gold-accent); color: var(--emerald-dark); }
+        
+        .property-price { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--gold-accent); font-weight: 700; }
+
+        /* Floating Buttons */
+        .floating-container { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 12px; }
+        .btn-float { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-decoration: none; transition: transform 0.3s; }
+        .btn-float:hover { transform: scale(1.1); }
+        .btn-wa-float { background-color: #25D366; color: white; }
+        .btn-top-float { background-color: var(--gold-accent); color: var(--emerald-dark); display: none; }
+
+        /* Responsive Fixes (UPDATED) */
+        @media (max-width: 991px) {
+            /* Fix Background Menu Dropdown agar Solid */
+            .navbar-collapse { 
+                background-color: var(--emerald-dark); 
+                padding: 20px; 
+                border-radius: 0 0 10px 10px; 
+                border: 1px solid rgba(197, 160, 89, 0.2); 
+                border-top: none; 
+                margin-top: 10px; 
+            }
+        }
+        @media (max-width: 768px) {
+            /* Fix Container Padding */
+            .container-fluid { padding-left: 20px !important; padding-right: 20px !important; }
+            
+            /* Fix Layout Judul Brand & Logo di HP */
+            .navbar-brand span { 
+                font-size: 0.9rem !important; 
+                display: block; 
+                max-width: 200px; 
+                white-space: normal; 
+                line-height: 1.2; 
+            }
+            .navbar-brand img {
+                max-height: 40px; /* Ukuran logo disesuaikan di HP */
+            }
+
+            /* Content Adjustments */
+            .filter-container { margin-top: 20px; padding: 15px; }
+            .display-3 { font-size: 2.5rem; }
+        }
+        
+        /* Animasi Filter */
+        .fade-in { animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="https://picture.rumah123.com/r123-images/1080x720-fit/customer/1888413/ebd9f9e13a98201965e98013e7196dd6.png?noWatermark" alt="Logo">
+                <span style="font-family: 'Playfair Display', serif; color: var(--gold-accent); font-size: 1.1rem; letter-spacing: 1px;">THE HERMAWAN VILLAGE</span>
+            </a>
+            <button class="navbar-toggler navbar-dark border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="properties.html">Tipe Rumah</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#facilities">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Kontak</a></li>
+                    <li class="nav-item mt-3 mt-lg-0 ms-lg-3">
+                        <a href="https://wa.me/6281269001900" class="btn btn-outline-gold w-100 w-lg-auto">Hubungi Kami</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="floating-container">
+        <a href="#" id="btnBackToTop" class="btn-float btn-top-float" title="Kembali ke atas">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+        <a href="https://wa.me/6281269001900?text=Halo%20Admin,%20saya%20ingin%20info%20pricelist%20terbaru" class="btn-float btn-wa-float" target="_blank" title="Chat WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <section class="hero-section-properties text-center">
+        <div class="container">
+            <h1 class="display-3 fw-bold text-white mb-3">Koleksi Hunian Eksklusif</h1>
+            <p class="lead text-white-50" style="max-width: 700px; margin: 0 auto;">
+                Temukan unit terbaik yang sesuai dengan gaya hidup dan kebutuhan keluarga Anda di The Hermawan Village.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="filter-container">
+            <div class="row g-3 align-items-center">
+                <div class="col-md-3">
+                    <label class="small text-muted mb-1">Cari Nama Tipe</label>
+                    <input type="text" id="searchInput" class="form-control" placeholder="Ketik nama tipe...">
+                </div>
+                <div class="col-md-3">
+                    <label class="small text-muted mb-1">Kisaran Harga</label>
+                    <select id="priceFilter" class="form-select">
+                        <option value="all" selected>Semua Harga</option>
+                        <option value="1">Rp 400jt - Rp 600jt</option>
+                        <option value="2">Rp 600jt - Rp 900jt</option>
+                        <option value="3">Di atas Rp 900jt</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="small text-muted mb-1">Jumlah Kamar</label>
+                    <select id="bedFilter" class="form-select">
+                        <option value="all" selected>Semua</option>
+                        <option value="2">2 Kamar Tidur</option>
+                        <option value="3">3 Kamar Tidur</option>
+                        <option value="4">4+ Kamar Tidur</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <label class="small text-muted mb-1">Urutkan Harga</label>
+                    <select id="sortFilter" class="form-select">
+                        <option value="default" selected>Paling Relevan</option>
+                        <option value="low">Terendah ke Tertinggi</option>
+                        <option value="high">Tertinggi ke Terendah</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="py-5">
+        <div class="container py-4">
+            <div class="row g-4" id="propertyGrid">
+                
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Emerald" data-price="450000000" data-bed="2">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <span class="badge-status bg-gold">Ready Stock</span>
+                            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop" alt="Type Emerald">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Emerald</h4>
+                            <small class="text-muted mb-2">Cluster Gardenia</small>
+                            <div class="property-price mb-3">Rp 450 Juta</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 2 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 1 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 45/90 m²</span>
+                            </div>
+                            <a href="type-emerald.html" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Jade" data-price="480000000" data-bed="2">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <span class="badge-status bg-gold">Best Value</span>
+                            <img src="https://images.unsplash.com/photo-1583608205776-bfd35f0d9f83?q=80&w=2070&auto=format&fit=crop" alt="Type Jade">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Jade</h4>
+                            <small class="text-muted mb-2">Cluster Gardenia</small>
+                            <div class="property-price mb-3">Rp 480 Juta</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 2 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 1 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 50/90 m²</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Ruby" data-price="550000000" data-bed="2">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?q=80&w=2070&auto=format&fit=crop" alt="Type Ruby">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Ruby</h4>
+                            <small class="text-muted mb-2">Cluster Gardenia</small>
+                            <div class="property-price mb-3">Rp 550 Juta</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 2 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 1 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 55/100 m²</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Sapphire" data-price="650000000" data-bed="3">
+                    <div class="property-card shadow-lg border border-warning">
+                        <div class="property-img-wrapper">
+                            <span class="badge-status bg-gold">Best Seller</span>
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" alt="Type Sapphire">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Sapphire</h4>
+                            <small class="text-muted mb-2">Cluster Boulevard</small>
+                            <div class="property-price mb-3">Rp 650 Juta</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 3 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 2 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 60/105 m²</span>
+                            </div>
+                            <a href="type-sapphire.html" class="btn btn-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Opal" data-price="700000000" data-bed="3">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1592595896551-12b371d546d5?q=80&w=2070&auto=format&fit=crop" alt="Type Opal">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Opal</h4>
+                            <small class="text-muted mb-2">Cluster Boulevard</small>
+                            <div class="property-price mb-3">Rp 700 Juta</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 3 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 2 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 70/110 m²</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Topaz" data-price="850000000" data-bed="3">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <span class="badge-status bg-gold">Hook Unit</span>
+                            <img src="https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2070&auto=format&fit=crop" alt="Type Topaz">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Topaz</h4>
+                            <small class="text-muted mb-2">Cluster Boulevard</small>
+                            <div class="property-price mb-3">Rp 850 Juta</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 3 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 2 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 80/130 m²</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Diamond" data-price="950000000" data-bed="4">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <span class="badge-status bg-gold">Exclusive</span>
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop" alt="Type Diamond">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Diamond</h4>
+                            <small class="text-muted mb-2">Cluster Royal</small>
+                            <div class="property-price mb-3">Rp 950 Juta</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 4 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 3 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 90/120 m²</span>
+                            </div>
+                            <a href="type-diamond.html" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Garnet" data-price="1100000000" data-bed="4">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1602343168117-bb8ffe3e2e9f?q=80&w=2025&auto=format&fit=crop" alt="Type Garnet">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Garnet</h4>
+                            <small class="text-muted mb-2">Cluster Royal</small>
+                            <div class="property-price mb-3">Rp 1.1 Milyar</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 4 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 3 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 100/140 m²</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Onyx" data-price="1200000000" data-bed="4">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <span class="badge-status bg-gold">Modern Design</span>
+                            <img src="https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2070&auto=format&fit=crop" alt="Type Onyx">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Onyx</h4>
+                            <small class="text-muted mb-2">Cluster Royal</small>
+                            <div class="property-price mb-3">Rp 1.2 Milyar</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 4 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 3 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 120/150 m²</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Amethyst" data-price="1300000000" data-bed="4">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <img src="https://images.unsplash.com/photo-1628624747186-a941c476b7ef?q=80&w=2070&auto=format&fit=crop" alt="Type Amethyst">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Amethyst</h4>
+                            <small class="text-muted mb-2">Luxury Cluster</small>
+                            <div class="property-price mb-3">Rp 1.3 Milyar</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 5 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 4 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 140/180 m²</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Pearl" data-price="1500000000" data-bed="4">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <span class="badge-status bg-gold">Premium View</span>
+                            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?q=80&w=2070&auto=format&fit=crop" alt="Type Pearl">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Type Pearl</h4>
+                            <small class="text-muted mb-2">Luxury Cluster</small>
+                            <div class="property-price mb-3">Rp 1.5 Milyar</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 5 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 4 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 160/200 m²</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 property-item" data-title="Type Grand Diamond" data-price="1800000000" data-bed="4">
+                    <div class="property-card shadow-sm">
+                        <div class="property-img-wrapper">
+                            <span class="badge-status bg-gold">King Suite</span>
+                            <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=2070&auto=format&fit=crop" alt="Grand Diamond">
+                        </div>
+                        <div class="card-body p-4 d-flex flex-column flex-grow-1">
+                            <h4 class="text-white mb-0">Grand Diamond</h4>
+                            <small class="text-muted mb-2">Luxury Cluster</small>
+                            <div class="property-price mb-3">Rp 1.8 Milyar</div>
+                            <div class="d-flex justify-content-between mb-3 border-top border-bottom border-secondary py-2 small text-muted">
+                                <span><i class="bi bi-door-closed text-warning"></i> 6 KT</span>
+                                <span><i class="bi bi-droplet text-warning"></i> 5 KM</span>
+                                <span><i class="bi bi-arrows-fullscreen text-warning"></i> 200/250 m²</span>
+                            </div>
+                            <a href="#" class="btn btn-outline-gold w-100 mt-auto">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div id="noResults" class="text-center py-5 d-none">
+                <h4 class="text-muted">Tidak ada unit yang sesuai filter Anda.</h4>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="py-5 text-center" style="background: linear-gradient(rgba(11, 37, 30, 0.8), rgba(11, 37, 30, 0.9)), url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-attachment: fixed;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <h2 class="text-white mb-3">Belum Menemukan yang Cocok?</h2>
+                    <p class="lead text-white-50 mb-4">
+                        Download Price List lengkap kami atau konsultasikan budget Anda. Kami bantu hitungkan simulasi KPR terbaik untuk Anda.
+                    </p>
+                    <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
+                        <a href="#" class="btn btn-gold btn-lg px-4"><i class="bi bi-file-earmark-arrow-down me-2"></i> Download Brosur</a>
+                        <a href="https://wa.me/6281269001900" class="btn btn-outline-light btn-lg px-4"><i class="bi bi-whatsapp me-2"></i> Chat Marketing</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 border-top border-secondary mt-auto" style="background-color: #05110e;">
+        <div class="container">
+            <p class="text-muted small mb-0">&copy; 2026 The Hermawan Village. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- LOGIC FILTER & SORTIR ---
+        const searchInput = document.getElementById('searchInput');
+        const priceFilter = document.getElementById('priceFilter');
+        const bedFilter = document.getElementById('bedFilter');
+        const sortFilter = document.getElementById('sortFilter');
+        const propertyGrid = document.getElementById('propertyGrid');
+        const items = Array.from(document.querySelectorAll('.property-item'));
+        const noResults = document.getElementById('noResults');
+
+        function filterProperties() {
+            const searchValue = searchInput.value.toLowerCase();
+            const priceValue = priceFilter.value;
+            const bedValue = bedFilter.value;
+            let visibleCount = 0;
+
+            items.forEach(item => {
+                const title = item.getAttribute('data-title').toLowerCase();
+                const price = parseInt(item.getAttribute('data-price'));
+                const bed = parseInt(item.getAttribute('data-bed'));
+                
+                // Logic Filter
+                let matchesSearch = title.includes(searchValue);
+                let matchesPrice = true;
+                if (priceValue === '1') matchesPrice = price >= 400000000 && price <= 600000000;
+                else if (priceValue === '2') matchesPrice = price > 600000000 && price <= 900000000;
+                else if (priceValue === '3') matchesPrice = price > 900000000;
+
+                let matchesBed = true;
+                if (bedValue !== 'all') {
+                    if (bedValue === '4') matchesBed = bed >= 4;
+                    else matchesBed = bed == bedValue;
+                }
+
+                // Show / Hide
+                if (matchesSearch && matchesPrice && matchesBed) {
+                    item.classList.remove('d-none');
+                    item.classList.add('fade-in'); // Efek animasi
+                    visibleCount++;
+                } else {
+                    item.classList.add('d-none');
+                    item.classList.remove('fade-in');
+                }
+            });
+
+            // Logic Sortir
+            const visibleItems = items.filter(item => !item.classList.contains('d-none'));
+            const sortValue = sortFilter.value;
+
+            if (sortValue === 'low') {
+                visibleItems.sort((a, b) => parseInt(a.getAttribute('data-price')) - parseInt(b.getAttribute('data-price')));
+            } else if (sortValue === 'high') {
+                visibleItems.sort((a, b) => parseInt(b.getAttribute('data-price')) - parseInt(a.getAttribute('data-price')));
+            }
+
+            // Re-append sorted items (Hanya yang visible)
+            visibleItems.forEach(item => propertyGrid.appendChild(item));
+
+            // Show No Results Message
+            if (visibleCount === 0) noResults.classList.remove('d-none');
+            else noResults.classList.add('d-none');
+        }
+
+        // Event Listeners
+        searchInput.addEventListener('input', filterProperties);
+        priceFilter.addEventListener('change', filterProperties);
+        bedFilter.addEventListener('change', filterProperties);
+        sortFilter.addEventListener('change', filterProperties);
+
+        // --- Back to Top Logic ---
+        const btnBackToTop = document.getElementById("btnBackToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnBackToTop.style.display = "flex";
+            } else {
+                btnBackToTop.style.display = "none";
+            }
+        };
+    </script>
+</body>
+</html>

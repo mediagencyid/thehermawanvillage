@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Type Emerald | The Hermawan Village</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* --- 1. COLOR PALETTE & GLOBAL FONTS --- */
+        :root {
+            --emerald-dark: #0b251e;
+            --emerald-light: #163a30;
+            --gold-accent: #c5a059;
+            --gold-pale: #e2dcc8;
+            --gold-muted: #bda776;
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--emerald-dark);
+            color: var(--gold-pale);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; color: #ffffff; }
+        p { color: var(--gold-pale); opacity: 0.9; line-height: 1.7; }
+        .text-muted { color: var(--gold-muted) !important; }
+        .text-warning { color: var(--gold-accent) !important; }
+
+        /* --- NAVBAR FLUID (FIXED & STABILIZED) --- */
+        .navbar {
+            background-color: rgba(11, 37, 30, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+        }
+        .navbar-brand img { max-height: 50px; width: auto; }
+        .nav-link {
+            color: var(--gold-pale) !important;
+            margin: 0 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0;
+            background-color: var(--gold-accent); transition: width 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--gold-accent) !important; }
+
+        /* --- COMPONENTS --- */
+        .btn-gold {
+            background-color: var(--gold-accent); color: var(--emerald-dark); font-weight: 600;
+            border-radius: 2px; padding: 12px 30px; border: none; transition: all 0.3s;
+        }
+        .btn-gold:hover { background-color: #d6b675; transform: translateY(-2px); }
+        
+        .btn-outline-gold {
+            border: 1px solid var(--gold-accent); color: var(--gold-accent);
+            border-radius: 2px; padding: 12px 30px; background: transparent; transition: all 0.3s;
+        }
+        .btn-outline-gold:hover { background-color: var(--gold-accent); color: var(--emerald-dark); }
+
+        /* --- BADGE STYLES (REQUIRED) --- */
+        .badge-status {
+            position: absolute; top: 15px; left: 15px; padding: 5px 12px;
+            font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+            border-radius: 2px; z-index: 2;
+        }
+        .bg-gold { background-color: var(--gold-accent); color: var(--emerald-dark); }
+        .bg-secondary { background-color: #6c757d; color: white; }
+
+        /* --- HERO DETAIL --- */
+        .hero-detail {
+            height: 40vh;
+            background: linear-gradient(to bottom, rgba(11, 37, 30, 0.6), var(--emerald-dark)), url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        /* --- GALLERY --- */
+        .main-image-container {
+            border-radius: 8px; overflow: hidden;
+            border: 1px solid rgba(197, 160, 89, 0.2); margin-bottom: 15px;
+        }
+        .main-image { width: 100%; height: auto; object-fit: cover; aspect-ratio: 4/3; }
+        
+        .thumb-row { display: flex; gap: 10px; overflow-x: auto; }
+        .thumb-img {
+            width: 100px; height: 80px; object-fit: cover;
+            border-radius: 4px; cursor: pointer; border: 2px solid transparent;
+            opacity: 0.7; transition: all 0.3s;
+        }
+        .thumb-img:hover, .thumb-img.active { border-color: var(--gold-accent); opacity: 1; }
+
+        /* --- INFO BOX --- */
+        .price-tag { font-size: 2.5rem; color: var(--gold-accent); font-family: 'Playfair Display', serif; font-weight: bold; }
+        .spec-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px;
+            margin: 25px 0; padding: 20px;
+            background-color: var(--emerald-light);
+            border-radius: 8px; border: 1px solid rgba(255,255,255,0.05);
+        }
+        .spec-item { display: flex; align-items: center; gap: 10px; color: white; }
+        .spec-item i { color: var(--gold-accent); font-size: 1.5rem; }
+
+        /* --- TABS --- */
+        .nav-tabs { border-bottom: 1px solid rgba(197, 160, 89, 0.3); }
+        .nav-tabs .nav-link {
+            color: var(--gold-muted) !important; border: none; border-bottom: 2px solid transparent; padding: 15px 25px; font-weight: 500;
+        }
+        .nav-tabs .nav-link.active {
+            background-color: transparent; color: var(--gold-accent) !important; border-bottom: 2px solid var(--gold-accent);
+        }
+        .tab-content {
+            padding: 30px; background-color: var(--emerald-light);
+            border-radius: 0 0 8px 8px; border: 1px solid rgba(197, 160, 89, 0.2); border-top: none;
+        }
+
+        /* --- CARD OTHER UNITS --- */
+        .property-card {
+            background-color: var(--emerald-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 6px; overflow: hidden; transition: all 0.3s ease;
+        }
+        .property-card:hover { transform: translateY(-5px); border-color: var(--gold-accent); }
+        .property-img-wrapper { position: relative; }
+        .property-img-wrapper img { width: 100%; height: 250px; object-fit: cover; }
+
+        /* Floating Buttons */
+        .floating-container { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 12px; }
+        .btn-float { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-decoration: none; transition: transform 0.3s; }
+        .btn-wa-float { background-color: #25D366; color: white; }
+        .btn-top-float { background-color: var(--gold-accent); color: var(--emerald-dark); display: none; }
+
+        /* Responsive Fixes */
+        @media (max-width: 991px) {
+            .navbar-collapse { background-color: var(--emerald-dark); padding: 20px; margin-top: 10px; border: 1px solid rgba(197, 160, 89, 0.2); border-radius: 0 0 10px 10px; }
+        }
+        @media (max-width: 768px) {
+            .container-fluid { padding-left: 20px !important; padding-right: 20px !important; }
+            .navbar-brand span { font-size: 0.9rem !important; display: block; max-width: 200px; white-space: normal; line-height: 1.2; }
+            .navbar-brand img { max-height: 40px; }
+            .hero-detail { height: 30vh; }
+            .price-tag { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="https://picture.rumah123.com/r123-images/1080x720-fit/customer/1888413/ebd9f9e13a98201965e98013e7196dd6.png?noWatermark" alt="Logo">
+                <span style="font-family: 'Playfair Display', serif; color: var(--gold-accent); font-size: 1.1rem; letter-spacing: 1px;">THE HERMAWAN VILLAGE</span>
+            </a>
+            <button class="navbar-toggler navbar-dark border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="properties.html">Tipe Rumah</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#facilities">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Kontak</a></li>
+                    <li class="nav-item mt-3 mt-lg-0 ms-lg-3">
+                        <a href="https://wa.me/62895639068080" class="btn btn-outline-gold w-100 w-lg-auto">Hubungi Kami</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="floating-container">
+        <a href="#" id="btnBackToTop" class="btn-float btn-top-float" title="Kembali ke atas">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+        <a href="https://wa.me/62895639068080?text=Halo%20Admin,%20saya%20ingin%20info%20detail%20Type%20Emerald" class="btn-float btn-wa-float" target="_blank" title="Chat WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <section class="hero-detail">
+        <div class="container">
+            <nav aria-label="breadcrumb">
+                <h1 class="display-5 fw-bold text-white mb-2">Type Emerald</h1>
+                <ol class="breadcrumb">
+                    <li class="breadcrumb-item"><a href="index.html" class="text-warning text-decoration-none">Home</a></li>
+                    <li class="breadcrumb-item"><a href="properties.html" class="text-warning text-decoration-none">Tipe Rumah</a></li>
+                    <li class="breadcrumb-item active text-white-50" aria-current="page">Detail Unit</li>
+                </ol>
+            </nav>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                
+                <div class="col-lg-7">
+                    <div class="main-image-container shadow-lg">
+                        <img id="mainImage" src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop" class="main-image" alt="Emerald Exterior">
+                    </div>
+                    <div class="thumb-row">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop" class="thumb-img active" onclick="changeImage(this)">
+                        <img src="https://images.unsplash.com/photo-1532323544230-ac8d43e29e3d?q=80&w=2071&auto=format&fit=crop" class="thumb-img" onclick="changeImage(this)">
+                        <img src="https://images.unsplash.com/photo-1616137466211-f939a420be84?q=80&w=2064&auto=format&fit=crop" class="thumb-img" onclick="changeImage(this)">
+                        <img src="https://images.unsplash.com/photo-1556910103-1c02745a30bf?q=80&w=2070&auto=format&fit=crop" class="thumb-img" onclick="changeImage(this)">
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <h4 class="text-warning text-uppercase mb-2" style="letter-spacing: 2px;">Cluster Gardenia</h4>
+                    <h2 class="text-white mb-3">Type Emerald - Starter Home</h2>
+                    <p class="text-muted">
+                        Pilihan cerdas untuk keluarga muda (First Home Buyer). Hunian compact dengan penataan ruang yang maksimal, tidak ada sudut yang terbuang. Memiliki sisa tanah belakang yang luas untuk pengembangan dapur atau taman kering. Kualitas bangunan sama mewahnya dengan tipe besar.
+                    </p>
+                    
+                    <div class="price-tag mb-2">Rp 450 Juta</div>
+                    <small class="text-muted d-block mb-4">*Harga dapat berubah sewaktu-waktu</small>
+
+                    <div class="spec-grid">
+                        <div class="spec-item"><i class="bi bi-door-closed"></i> <span>2 Kamar Tidur</span></div>
+                        <div class="spec-item"><i class="bi bi-droplet"></i> <span>1 Kamar Mandi</span></div>
+                        <div class="spec-item"><i class="bi bi-aspect-ratio"></i> <span>LT 90 m²</span></div>
+                        <div class="spec-item"><i class="bi bi-house"></i> <span>LB 45 m²</span></div>
+                        <div class="spec-item"><i class="bi bi-lightning"></i> <span>1300 Watt</span></div>
+                        <div class="spec-item"><i class="bi bi-car-front"></i> <span>1 Carport</span></div>
+                    </div>
+
+                    <div class="d-grid gap-3">
+                        <a href="https://wa.me/62895639068080?text=Halo%20Admin,%20saya%20berminat%20booking%20Type%20Emerald" class="btn btn-gold btn-lg">
+                            <i class="bi bi-whatsapp me-2"></i> Booking Sekarang
+                        </a>
+                        <a href="https://wa.me/62895639068080?text=Halo%20Admin,%20saya%20ingin%20jadwal%20survey%20Type%20Emerald" class="btn btn-outline-gold btn-lg">
+                            <i class="bi bi-calendar-check me-2"></i> Jadwalkan Survey
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-12">
+                    <ul class="nav nav-tabs" id="myTab" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="spec-tab" data-bs-toggle="tab" data-bs-target="#spec" type="button">Spesifikasi Teknis</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="desc-tab" data-bs-toggle="tab" data-bs-target="#desc" type="button">Deskripsi Ruang</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="sim-tab" data-bs-toggle="tab" data-bs-target="#sim" type="button">Simulasi Pembayaran</button>
+                        </li>
+                    </ul>
+                    <div class="tab-content" id="myTabContent">
+                        <div class="tab-pane fade show active" id="spec" role="tabpanel">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <ul class="list-group list-group-flush bg-transparent">
+                                        <li class="list-group-item bg-transparent text-white border-secondary"><strong>Pondasi:</strong> Batu Kali & Beton Bertulang</li>
+                                        <li class="list-group-item bg-transparent text-white border-secondary"><strong>Dinding:</strong> Bata Merah (Finishing Cat)</li>
+                                        <li class="list-group-item bg-transparent text-white border-secondary"><strong>Lantai Utama:</strong> Keramik Mulia 50x50</li>
+                                    </ul>
+                                </div>
+                                <div class="col-md-6">
+                                    <ul class="list-group list-group-flush bg-transparent">
+                                        <li class="list-group-item bg-transparent text-white border-secondary"><strong>Atap:</strong> Rangka Galvalum + Genteng Flat</li>
+                                        <li class="list-group-item bg-transparent text-white border-secondary"><strong>Plafon:</strong> Gypsum Rangka Hollow</li>
+                                        <li class="list-group-item bg-transparent text-white border-secondary"><strong>Air Bersih:</strong> Sumur Bor</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-pane fade" id="desc" role="tabpanel">
+                            <p>Type Emerald didesain untuk fungsionalitas tinggi. Ruang tamu langsung terhubung dengan akses ke taman belakang, membuat rumah terasa sejuk dan terang. Kamar mandi diposisikan strategis di antara dua kamar tidur untuk kemudahan akses.</p>
+                            <p>Carport luas cukup untuk 1 mobil MPV dan 1 motor.</p>
+                        </div>
+                        <div class="tab-pane fade" id="sim" role="tabpanel">
+                            <p class="mb-3">Simulasi angsuran KPR Ringan:</p>
+                            <ul>
+                                <li><strong>Harga Cash:</strong> Rp 450.000.000</li>
+                                <li><strong>DP KPR (10%):</strong> Rp 45.000.000 (Bisa dicicil 4x)</li>
+                                <li><strong>Angsuran 15 Tahun:</strong> ± Rp 3.2 Juta / bulan</li>
+                                <li><strong>Angsuran 20 Tahun:</strong> ± Rp 2.7 Juta / bulan</li>
+                            </ul>
+                            <small class="text-warning">*Cicilan sangat terjangkau, setara biaya kost elit.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" style="background-color: #081a16;">
+        <div class="container">
+            <h3 class="text-center text-white mb-5">Lihat Tipe Lainnya</h3>
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-md-6 col-lg-5">
+                    <div class="property-card shadow-sm h-100">
+                        <div class="property-img-wrapper position-relative overflow-hidden">
+                            <span class="badge-status bg-warning text-dark">Best Seller</span>
+                            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" alt="Sapphire">
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="text-white">Type Sapphire</h4>
+                            <p class="text-muted small">LB 60 / LT 105 • 3 KT • 2 KM</p>
+                            <h5 class="text-warning mb-3">Rp 650 Juta</h5>
+                            <a href="type-sapphire.html" class="btn btn-outline-gold w-100">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-5">
+                    <div class="property-card shadow-sm h-100">
+                        <div class="property-img-wrapper position-relative overflow-hidden">
+                            <span class="badge-status bg-secondary">Exclusive</span>
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop" alt="Diamond">
+                        </div>
+                        <div class="card-body p-4 text-center">
+                            <h4 class="text-white">Type Diamond</h4>
+                            <p class="text-muted small">LB 90 / LT 120 • 4 KT • 3 KM</p>
+                            <h5 class="text-warning mb-3">Rp 950 Juta</h5>
+                            <a href="type-diamond.html" class="btn btn-outline-gold w-100">Lihat Detail</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 border-top border-secondary mt-auto" style="background-color: #05110e;">
+        <div class="container">
+            <p class="text-muted small mb-0">&copy; 2026 The Hermawan Village. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Logic Ganti Gambar Gallery
+        function changeImage(element) {
+            document.getElementById('mainImage').src = element.src;
+            const thumbs = document.querySelectorAll('.thumb-img');
+            thumbs.forEach(thumb => thumb.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        // Back to Top Logic
+        const btnBackToTop = document.getElementById("btnBackToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnBackToTop.style.display = "flex";
+            } else {
+                btnBackToTop.style.display = "none";
+            }
+        };
+    </script>
+</body>
+</html>

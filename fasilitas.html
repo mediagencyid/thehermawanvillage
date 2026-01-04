@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fasilitas | The Hermawan Village Kediri</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* --- 1. COLOR PALETTE & GLOBAL FONTS --- */
+        :root {
+            --emerald-dark: #0b251e;
+            --emerald-light: #163a30;
+            --gold-accent: #c5a059;
+            --gold-pale: #e2dcc8;
+            --gold-muted: #bda776;
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--emerald-dark);
+            color: var(--gold-pale);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; color: #ffffff; }
+        p { color: var(--gold-pale); opacity: 0.9; line-height: 1.7; }
+        .text-muted { color: var(--gold-muted) !important; }
+        .text-warning { color: var(--gold-accent) !important; }
+
+        /* --- NAVBAR FLUID --- */
+        .navbar {
+            background-color: rgba(11, 37, 30, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+        }
+        .navbar-brand img { max-height: 50px; width: auto; }
+        .nav-link {
+            color: var(--gold-pale) !important;
+            margin: 0 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0;
+            background-color: var(--gold-accent); transition: width 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--gold-accent) !important; }
+
+        /* --- COMPONENTS --- */
+        .btn-gold {
+            background-color: var(--gold-accent); color: var(--emerald-dark); font-weight: 600;
+            border-radius: 2px; padding: 12px 30px; border: none; transition: all 0.3s;
+        }
+        .btn-gold:hover { background-color: #d6b675; transform: translateY(-2px); }
+        
+        .btn-outline-gold {
+            border: 1px solid var(--gold-accent); color: var(--gold-accent);
+            border-radius: 2px; padding: 12px 30px; background: transparent; transition: all 0.3s;
+        }
+        .btn-outline-gold:hover { background-color: var(--gold-accent); color: var(--emerald-dark); }
+
+        /* --- HERO SECTION --- */
+        .hero-facilities {
+            height: 50vh; /* Default Desktop Height */
+            background: linear-gradient(rgba(11, 37, 30, 0.7), rgba(11, 37, 30, 0.9)), url('https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2075&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 80px;
+            text-align: center;
+        }
+
+        /* --- FACILITY CARDS --- */
+        .facility-item {
+            background-color: var(--emerald-light);
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+        }
+        .facility-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-accent);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .facility-icon-circle {
+            width: 70px; height: 70px;
+            background-color: var(--emerald-dark);
+            border: 1px solid var(--gold-accent);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 20px;
+            color: var(--gold-accent);
+            font-size: 1.8rem;
+        }
+
+        /* --- GALLERY GRID --- */
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 6px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            height: 200px;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 10px;
+            text-align: center;
+        }
+
+        /* --- MAPS & QR --- */
+        .qr-img { width: 150px; height: 150px; margin-bottom: 15px; }
+        .map-frame {
+            width: 100%; height: 350px;
+            border: 0; border-radius: 8px;
+            filter: grayscale(20%) contrast(1.2) invert(90%) hue-rotate(180deg);
+        }
+
+        /* Floating Buttons */
+        .floating-container { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 12px; }
+        .btn-float { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-decoration: none; transition: transform 0.3s; }
+        .btn-wa-float { background-color: #25D366; color: white; }
+        .btn-top-float { background-color: var(--gold-accent); color: var(--emerald-dark); display: none; }
+
+        /* --- RESPONSIVE FIXES (PAGE HEADER & NAVBAR) --- */
+        @media (max-width: 991px) {
+            /* Fix Navbar Background */
+            .navbar-collapse { 
+                background-color: var(--emerald-dark); 
+                padding: 20px; 
+                margin-top: 10px; 
+                border: 1px solid rgba(197, 160, 89, 0.2); 
+                border-radius: 0 0 10px 10px; 
+            }
+        }
+        @media (max-width: 768px) {
+            /* Fix Container Padding */
+            .container-fluid { padding-left: 20px !important; padding-right: 20px !important; }
+            
+            /* Fix Navbar Brand Size */
+            .navbar-brand span { 
+                font-size: 0.9rem !important; 
+                display: block; 
+                max-width: 200px; 
+                white-space: normal; 
+                line-height: 1.2; 
+            }
+            .navbar-brand img { max-height: 40px; }
+            
+            /* FIX PAGE HEADER / HERO SECTION */
+            .hero-facilities { 
+                height: auto; /* Jangan di-lock height-nya */
+                min-height: 50vh; /* Minimal setengah layar */
+                padding-top: 120px; /* Jarak aman dari navbar */
+                padding-bottom: 50px; /* Jarak bawah */
+            }
+            .display-3 { font-size: 2rem; } /* Font judul dikecilkan sedikit */
+            
+            /* Fix Gallery Height */
+            .gallery-item { height: 150px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="https://picture.rumah123.com/r123-images/1080x720-fit/customer/1888413/ebd9f9e13a98201965e98013e7196dd6.png?noWatermark" alt="Logo">
+                <span style="font-family: 'Playfair Display', serif; color: var(--gold-accent); font-size: 1.1rem; letter-spacing: 1px;">THE HERMAWAN VILLAGE</span>
+            </a>
+            <button class="navbar-toggler navbar-dark border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="properties.html">Tipe Rumah</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="facilities.html">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Kontak</a></li>
+                    <li class="nav-item mt-3 mt-lg-0 ms-lg-3">
+                        <a href="https://wa.me/62895639068080" class="btn btn-outline-gold w-100 w-lg-auto">Hubungi Kami</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="floating-container">
+        <a href="#" id="btnBackToTop" class="btn-float btn-top-float" title="Kembali ke atas">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+        <a href="https://wa.me/62895639068080?text=Halo%20Admin,%20saya%20ingin%20info%20lebih%20lanjut" class="btn-float btn-wa-float" target="_blank" title="Chat WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <section class="hero-facilities">
+        <div class="container">
+            <h1 class="display-3 fw-bold text-white mb-3">Fasilitas & Lingkungan</h1>
+            <p class="lead text-white-50" style="max-width: 700px; margin: 0 auto;">
+                Nikmati kualitas hidup terbaik dengan berbagai fasilitas eksklusif yang dirancang untuk kenyamanan, keamanan, dan keharmonisan keluarga Anda.
+            </p>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container py-4">
+            <div class="text-center mb-5">
+                <h4 class="text-warning text-uppercase small mb-2" style="letter-spacing: 2px;">Kenyamanan Premium</h4>
+                <h2 class="text-white">Fasilitas Unggulan</h2>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="facility-item">
+                        <div class="facility-icon-circle">
+                            <i class="bi bi-shield-lock-fill"></i>
+                        </div>
+                        <h4 class="text-white mb-3">One Gate System & CCTV</h4>
+                        <p class="text-muted small">
+                            Keamanan adalah prioritas. Kawasan perumahan menerapkan sistem satu pintu gerbang dengan penjagaan security 24 jam dan pantauan CCTV di berbagai titik strategis.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="facility-item">
+                        <div class="facility-icon-circle">
+                            <i class="bi bi-moon-stars-fill"></i>
+                        </div>
+                        <h4 class="text-white mb-3">Masjid Jami'</h4>
+                        <p class="text-muted small">
+                            Sarana ibadah yang representatif dan nyaman berada di dalam kawasan perumahan, memudahkan warga untuk beribadah dan bersosialisasi.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="facility-item">
+                        <div class="facility-icon-circle">
+                            <i class="bi bi-tree-fill"></i>
+                        </div>
+                        <h4 class="text-white mb-3">Taman Hijau & Playground</h4>
+                        <p class="text-muted small">
+                            Area terbuka hijau yang asri dilengkapi dengan taman bermain anak (Kids Playground) sebagai tempat tumbuh kembang buah hati dan rekreasi keluarga.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="facility-item">
+                        <div class="facility-icon-circle">
+                            <i class="bi bi-signpost-2-fill"></i>
+                        </div>
+                        <h4 class="text-white mb-3">Jalan Lebar (8-10 Meter)</h4>
+                        <p class="text-muted small">
+                            Row jalan utama yang lebar (hingga 10 meter) dan jalan lingkungan minimal 8 meter dengan paving block berkualitas, memudahkan manuver kendaraan.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="facility-item">
+                        <div class="facility-icon-circle">
+                            <i class="bi bi-basket-fill"></i>
+                        </div>
+                        <h4 class="text-white mb-3">Area Komersial</h4>
+                        <p class="text-muted small">
+                            Ruko dan area komersial di bagian depan perumahan untuk memenuhi kebutuhan sehari-hari penghuni tanpa harus keluar jauh dari kawasan.
+                        </p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="facility-item">
+                        <div class="facility-icon-circle">
+                            <i class="bi bi-wifi"></i>
+                        </div>
+                        <h4 class="text-white mb-3">Jaringan Internet Fiber</h4>
+                        <p class="text-muted small">
+                            Infrastruktur siap untuk jaringan internet berkecepatan tinggi (Fiber Optic) dari berbagai provider terkemuka, mendukung Work From Home.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" style="background-color: var(--emerald-light);">
+        <div class="container">
+            <h3 class="text-center text-white mb-5">Galeri Lingkungan</h3>
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?q=80&w=2070&auto=format&fit=crop" alt="Main Gate">
+                        <div class="gallery-overlay"><small class="text-white">Main Gate</small></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item">
+                        <img src="https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2065&auto=format&fit=crop" alt="Taman">
+                        <div class="gallery-overlay"><small class="text-white">Green Park</small></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?q=80&w=2070&auto=format&fit=crop" alt="Masjid">
+                        <div class="gallery-overlay"><small class="text-white">Masjid Jami'</small></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2070&auto=format&fit=crop" alt="Playground">
+                        <div class="gallery-overlay"><small class="text-white">Playground</small></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1595846519845-68e298c2edd8?q=80&w=1974&auto=format&fit=crop" alt="Jalan Lingkungan">
+                        <div class="gallery-overlay"><small class="text-white">Jalan Lebar</small></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1582268611958-ebfd161ef9cf?q=80&w=2070&auto=format&fit=crop" alt="Security Post">
+                        <div class="gallery-overlay"><small class="text-white">Security Pos</small></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1555636222-cae831e670b3?q=80&w=2077&auto=format&fit=crop" alt="Commercial Area">
+                        <div class="gallery-overlay"><small class="text-white">Ruko Depan</small></div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070&auto=format&fit=crop" alt="Landscape">
+                        <div class="gallery-overlay"><small class="text-white">Landscape Asri</small></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5">
+        <div class="container py-4">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center text-lg-start">
+                    <h4 class="text-warning text-uppercase small mb-3" style="letter-spacing: 2px;">Lokasi & Akses</h4>
+                    <h2 class="text-white mb-4">Temukan Kami dengan Mudah</h2>
+                    <p class="text-muted mb-4">
+                        Scan QR Code di bawah ini untuk mendapatkan petunjuk arah langsung melalui Google Maps ke lokasi The Hermawan Village.
+                    </p>
+                    
+                    <div class="d-inline-block bg-white p-3 rounded shadow-lg text-center">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=The+Hermawan+Village+Kediri" class="qr-img" alt="QR Code Maps">
+                        <p class="mb-0 text-dark small fw-bold mt-2">Scan for Google Maps</p>
+                    </div>
+
+                    <div class="mt-4">
+                        <p class="text-white small mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i> 5 Menit ke Simpang Lima Gumul</p>
+                        <p class="text-white small mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i> 7 Menit ke RSUD SLG</p>
+                        <p class="text-white small mb-1"><i class="bi bi-geo-alt-fill text-warning me-2"></i> 15 Menit ke Pusat Kota Kediri</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-7">
+                    <div class="ratio ratio-16x9 shadow-lg rounded overflow-hidden border border-secondary">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.9673025208795!2d112.03192987500508!3d-7.793286692226693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e785779d1fbfeb7%3A0xce8989e54fac0a14!2sThe%20Hermawan%20Village!5e0!3m2!1sen!2sid!4v1767516481280!5m2!1sen!2sid" 
+                                width="600" height="450" style="border:0; filter: invert(90%) hue-rotate(180deg);" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 text-center" style="background: linear-gradient(rgba(11, 37, 30, 0.8), rgba(11, 37, 30, 0.9)), url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-attachment: fixed;">
+        <div class="container">
+            <h2 class="text-white mb-3">Siap Melihat Lokasi Langsung?</h2>
+            <p class="lead text-white-50 mb-4">
+                Rasakan suasana asri The Hermawan Village secara langsung. Tim kami siap memandu Anda berkeliling (Site Tour).
+            </p>
+            <a href="https://wa.me/62895639068080?text=Halo%20Admin,%20saya%20ingin%20jadwal%20survey%20lokasi%20The%20Hermawan%20Village" class="btn btn-gold btn-lg px-5">
+                <i class="bi bi-calendar-check me-2"></i> Jadwalkan Kunjungan
+            </a>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 border-top border-secondary mt-auto" style="background-color: #05110e;">
+        <div class="container">
+            <p class="text-muted small mb-0">© 2026 The Hermawan Village. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Back to Top Logic
+        const btnBackToTop = document.getElementById("btnBackToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnBackToTop.style.display = "flex";
+            } else {
+                btnBackToTop.style.display = "none";
+            }
+        };
+    </script>
+</body>
+</html>
