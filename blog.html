@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog & Berita | The Hermawan Village Kediri</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        /* --- 1. COLOR PALETTE & GLOBAL FONTS --- */
+        :root {
+            --emerald-dark: #0b251e;
+            --emerald-light: #163a30;
+            --gold-accent: #c5a059;
+            --gold-pale: #e2dcc8;
+            --gold-muted: #bda776;
+        }
+
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--emerald-dark);
+            color: var(--gold-pale);
+            overflow-x: hidden;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 { font-family: 'Playfair Display', serif; color: #ffffff; }
+        p { color: var(--gold-pale); opacity: 0.9; line-height: 1.7; }
+        .text-muted { color: var(--gold-muted) !important; }
+        .text-warning { color: var(--gold-accent) !important; }
+
+        /* --- NAVBAR FLUID --- */
+        .navbar {
+            background-color: rgba(11, 37, 30, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.15);
+            padding: 15px 0;
+            transition: all 0.4s ease;
+        }
+        .navbar-brand img { max-height: 45px; width: auto; }
+        .nav-link {
+            color: var(--gold-pale) !important;
+            margin: 0 8px;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link::after {
+            content: ''; position: absolute; width: 0; height: 1px; bottom: 0; left: 0;
+            background-color: var(--gold-accent); transition: width 0.3s;
+        }
+        .nav-link:hover, .nav-link.active { color: var(--gold-accent) !important; }
+
+        /* --- COMPONENTS --- */
+        .btn-gold {
+            background-color: var(--gold-accent); color: var(--emerald-dark); font-weight: 600;
+            border-radius: 2px; padding: 12px 30px; border: none; transition: all 0.3s;
+        }
+        .btn-gold:hover { background-color: #d6b675; transform: translateY(-2px); }
+        
+        .btn-outline-gold {
+            border: 1px solid var(--gold-accent); color: var(--gold-accent);
+            border-radius: 2px; padding: 10px 25px; background: transparent; transition: all 0.3s;
+        }
+        .btn-outline-gold:hover { background-color: var(--gold-accent); color: var(--emerald-dark); }
+
+        /* --- HERO SECTION --- */
+        .hero-blog {
+            min-height: 60vh; 
+            background: linear-gradient(rgba(11, 37, 30, 0.8), rgba(11, 37, 30, 0.9)), url('https://images.unsplash.com/photo-1512341689857-198e7e2f3ca8?q=80&w=2000&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 100px;
+            padding-bottom: 100px; 
+            text-align: center;
+            position: relative;
+        }
+
+        /* --- SEARCH BAR --- */
+        .search-container {
+            background-color: var(--emerald-light);
+            padding: 25px;
+            border-radius: 8px;
+            border: 1px solid rgba(197, 160, 89, 0.2);
+            margin-top: -60px; 
+            position: relative; 
+            z-index: 10;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .form-control {
+            background-color: var(--emerald-dark);
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            color: white; padding: 15px;
+            font-size: 1.1rem;
+        }
+        .form-control:focus {
+            background-color: #1a4238; border-color: var(--gold-accent); color: white; box-shadow: none;
+        }
+        .form-control::placeholder { color: rgba(255,255,255,0.5); font-size: 1rem; }
+
+        /* --- BLOG CARDS --- */
+        .blog-card {
+            background-color: var(--emerald-light);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex; flex-direction: column;
+        }
+        .blog-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold-accent);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .blog-img-wrapper {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        .blog-img-wrapper img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s;
+        }
+        .blog-card:hover .blog-img-wrapper img { transform: scale(1.1); }
+        .blog-category {
+            position: absolute; top: 15px; left: 15px;
+            background-color: var(--gold-accent); color: var(--emerald-dark);
+            padding: 4px 12px; font-size: 0.75rem; font-weight: bold;
+            border-radius: 2px; text-transform: uppercase;
+        }
+        .blog-content { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .blog-date { font-size: 0.85rem; color: var(--gold-muted); margin-bottom: 10px; display: block; }
+        .blog-title {
+            font-size: 1.25rem; margin-bottom: 15px; color: white;
+            display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .blog-excerpt {
+            font-size: 0.9rem; margin-bottom: 20px; flex-grow: 1;
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .read-more { color: var(--gold-accent); text-decoration: none; font-weight: 500; transition: letter-spacing 0.3s; }
+        .read-more:hover { letter-spacing: 1px; color: white; }
+
+        /* --- PAGINATION STYLING --- */
+        .pagination { justify-content: center; margin-top: 40px; }
+        .page-item .page-link {
+            background-color: transparent;
+            border: 1px solid rgba(197, 160, 89, 0.3);
+            color: var(--gold-accent);
+            margin: 0 5px;
+            border-radius: 4px;
+            padding: 10px 18px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        .page-item .page-link:hover {
+            background-color: rgba(197, 160, 89, 0.1);
+            color: white;
+            border-color: var(--gold-accent);
+        }
+        .page-item.active .page-link {
+            background-color: var(--gold-accent);
+            color: var(--emerald-dark);
+            border-color: var(--gold-accent);
+            font-weight: bold;
+        }
+        .page-item.disabled .page-link {
+            color: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.1);
+            pointer-events: none;
+        }
+
+        /* --- QR & MAPS --- */
+        .qr-img { width: 150px; height: 150px; margin-bottom: 15px; }
+        .map-frame {
+            border: 0; border-radius: 8px; width: 100%; height: 400px;
+            filter: grayscale(100%) invert(92%) contrast(83%);
+        }
+        
+        /* Floating Buttons */
+        .floating-container { position: fixed; bottom: 20px; right: 20px; z-index: 999; display: flex; flex-direction: column; gap: 12px; }
+        .btn-float { width: 45px; height: 45px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; box-shadow: 0 4px 10px rgba(0,0,0,0.3); text-decoration: none; transition: transform 0.3s; }
+        .btn-wa-float { background-color: #25D366; color: white; }
+        .btn-top-float { background-color: var(--gold-accent); color: var(--emerald-dark); display: none; }
+
+        /* --- RESPONSIVE FIXES --- */
+        @media (max-width: 991px) {
+            .navbar-collapse { 
+                background-color: var(--emerald-dark); 
+                padding: 20px; 
+                margin-top: 10px; 
+                border: 1px solid rgba(197, 160, 89, 0.2); 
+                border-radius: 0 0 10px 10px; 
+            }
+            .nav-link { margin: 5px 0; }
+        }
+        @media (max-width: 768px) {
+            .container-fluid { padding-left: 20px !important; padding-right: 20px !important; }
+            .navbar-brand span { font-size: 0.85rem !important; display: block; max-width: 200px; white-space: normal; line-height: 1.2; }
+            .navbar-brand img { max-height: 35px; }
+            
+            .hero-blog { 
+                min-height: 50vh; 
+                padding-top: 120px; 
+                padding-bottom: 80px; 
+            }
+            .search-container { 
+                margin-top: -50px; 
+                padding: 20px; 
+                margin-left: 20px; margin-right: 20px;
+            }
+            .display-3 { font-size: 2.2rem; }
+        }
+        
+        .fade-in { animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container-fluid px-4 px-lg-5">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="https://picture.rumah123.com/r123-images/1080x720-fit/customer/1888413/ebd9f9e13a98201965e98013e7196dd6.png?noWatermark" alt="Logo">
+                <span style="font-family: 'Playfair Display', serif; color: var(--gold-accent); font-size: 1.1rem; letter-spacing: 1px;">THE HERMAWAN VILLAGE</span>
+            </a>
+            <button class="navbar-toggler navbar-dark border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="properties.html">Tipe Rumah</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fasilitas.html">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Kontak</a></li>
+                    <li class="nav-item mt-3 mt-lg-0 ms-lg-2">
+                        <a href="https://wa.me/62895639068080" class="btn btn-outline-gold w-100 w-lg-auto">Hubungi Kami</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="floating-container">
+        <a href="#" id="btnBackToTop" class="btn-float btn-top-float" title="Kembali ke atas">
+            <i class="bi bi-arrow-up"></i>
+        </a>
+        <a href="https://wa.me/62895639068080?text=Halo%20Admin,%20saya%20ingin%20info%20lebih%20lanjut" class="btn-float btn-wa-float" target="_blank" title="Chat WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+        </a>
+    </div>
+
+    <section class="hero-blog">
+        <div class="container">
+            <h1 class="display-3 fw-bold text-white mb-3">Blog & Berita Terkini</h1>
+            <p class="lead text-white-50" style="max-width: 700px; margin: 0 auto;">
+                Dapatkan informasi terbaru seputar properti, tips hunian, dan update perkembangan The Hermawan Village.
+            </p>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="search-container">
+            <div class="input-group">
+                <span class="input-group-text bg-transparent border-end-0 text-warning border-secondary"><i class="bi bi-search fs-5"></i></span>
+                <input type="text" id="blogSearch" class="form-control border-start-0 ps-0" placeholder="Cari artikel (contoh: Investasi, KPR, Interior)...">
+            </div>
+        </div>
+    </div>
+
+    <section class="py-5">
+        <div class="container py-4">
+            <div class="row g-4" id="blogGrid">
+                
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Investasi</span>
+                            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?q=80&w=2000&auto=format&fit=crop" alt="Investasi Properti">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">10 Januari 2026</small>
+                            <h3 class="blog-title">Mengapa Investasi Properti di Kediri Makin Menjanjikan?</h3>
+                            <p class="blog-excerpt">Dengan adanya pembangunan Bandara Dhoho, nilai properti di Kediri, khususnya area Ngasem, diprediksi akan melonjak drastis.</p>
+                            <a href="investasi-properti-kediri-2026.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Tips KPR</span>
+                            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?q=80&w=2000&auto=format&fit=crop" alt="Tips KPR">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">08 Januari 2026</small>
+                            <h3 class="blog-title">Panduan Lengkap Pengajuan KPR bagi Karyawan Swasta</h3>
+                            <p class="blog-excerpt">Simak syarat-syarat dokumen dan tips agar pengajuan KPR Anda cepat disetujui oleh bank. Jangan sampai salah langkah.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Desain</span>
+                            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" alt="Interior Design">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">05 Januari 2026</small>
+                            <h3 class="blog-title">5 Inspirasi Desain Interior Minimalis Modern 2026</h3>
+                            <p class="blog-excerpt">Tren desain interior tahun ini mengusung konsep 'Warm Minimalism'. Lihat bagaimana menerapkannya di rumah Type Sapphire Anda.</p>
+                            <a href="inspirasi-desain-interior-minimalis-modern-2026.html" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Lokasi</span>
+                            <img src="https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?q=80&w=2000&auto=format&fit=crop" alt="Simpang Lima Gumul">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">02 Januari 2026</small>
+                            <h3 class="blog-title">Keuntungan Tinggal Dekat Simpang Lima Gumul (SLG)</h3>
+                            <p class="blog-excerpt">Akses mudah ke pusat hiburan, rumah sakit, dan pusat pemerintahan membuat lokasi The Hermawan Village sangat strategis.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Tips Hunian</span>
+                            <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=2000&auto=format&fit=crop" alt="Rumah Sehat">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">28 Desember 2025</small>
+                            <h3 class="blog-title">Ciri-Ciri Rumah Sehat: Sirkulasi Udara & Pencahayaan</h3>
+                            <p class="blog-excerpt">Mengapa plafon tinggi (Void) dan ventilasi silang (Cross Ventilation) sangat penting untuk kesehatan keluarga Anda?</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Legalitas</span>
+                            <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?q=80&w=2000&auto=format&fit=crop" alt="Legalitas SHM">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">25 Desember 2025</small>
+                            <h3 class="blog-title">Pentingnya Membeli Rumah dengan Legalitas SHM & IMB</h3>
+                            <p class="blog-excerpt">Jangan tergiur harga murah. Pastikan developer Anda memiliki legalitas Clean & Clear seperti The Hermawan Village.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Lifestyle</span>
+                            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?q=80&w=2000&auto=format&fit=crop" alt="Smart Home">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">20 Desember 2025</small>
+                            <h3 class="blog-title">Mengenal Fitur Smart Home untuk Keamanan Rumah</h3>
+                            <p class="blog-excerpt">CCTV dan Smart Lock bukan lagi barang mewah, melainkan kebutuhan dasar untuk keamanan hunian modern saat ini.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Keuangan</span>
+                            <img src="https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?q=80&w=2000&auto=format&fit=crop" alt="Menabung Rumah">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">15 Desember 2025</small>
+                            <h3 class="blog-title">Strategi Menabung DP Rumah untuk Milenial</h3>
+                            <p class="blog-excerpt">Tips mengatur cashflow bulanan agar bisa mengumpulkan DP rumah pertama dalam waktu kurang dari 2 tahun.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Taman</span>
+                            <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=2000&auto=format&fit=crop" alt="Garden Tips">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">10 Desember 2025</small>
+                            <h3 class="blog-title">Tips Merawat Taman Kecil di Lahan Terbatas</h3>
+                            <p class="blog-excerpt">Pilihan tanaman yang tahan panas dan mudah dirawat untuk mempercantik halaman belakang rumah type Emerald atau Jade.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Properti</span>
+                            <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2000&auto=format&fit=crop" alt="Renovasi">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">05 Desember 2025</small>
+                            <h3 class="blog-title">Cara Meningkatkan Nilai Jual Kembali Properti Anda</h3>
+                            <p class="blog-excerpt">Renovasi kecil seperti pengecatan ulang dan perbaikan sanitair bisa menaikkan harga jual rumah hingga 15%.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">News</span>
+                            <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2000&auto=format&fit=crop" alt="Construction">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">01 Desember 2025</small>
+                            <h3 class="blog-title">Update Progress Pembangunan Cluster Royal Tahap 2</h3>
+                            <p class="blog-excerpt">Laporan terkini mengenai pengerjaan infrastruktur jalan dan saluran air di Cluster Royal. Target serah terima akhir tahun ini.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Komunitas</span>
+                            <img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?q=80&w=2000&auto=format&fit=crop" alt="Neighborhood">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">28 November 2025</small>
+                            <h3 class="blog-title">Membangun Lingkungan Ramah Anak di Perumahan</h3>
+                            <p class="blog-excerpt">Pentingnya fasilitas umum seperti taman bermain dan jalan yang aman untuk mendukung tumbuh kembang anak dan sosialisasi.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 blog-item">
+                    <div class="blog-card">
+                        <div class="blog-img-wrapper">
+                            <span class="blog-category">Tips</span>
+                            <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=2000&auto=format&fit=crop" alt="Garden Tips">
+                        </div>
+                        <div class="blog-content">
+                            <small class="blog-date">19 Desember 2025</small>
+                            <h3 class="blog-title">Tips Merawat Kebun di Perumahan Mewah</h3>
+                            <p class="blog-excerpt">Pilihan tanaman yang tahan panas dan mudah dirawat untuk mempercantik halaman belakang rumah type Emerald atau Jade.</p>
+                            <a href="#" class="read-more">Baca Selengkapnya <i class="bi bi-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div id="noResults" class="text-center py-5 d-none">
+                <i class="bi bi-search display-1 text-muted opacity-25"></i>
+                <h4 class="text-muted mt-3">Artikel tidak ditemukan.</h4>
+                <p class="text-white-50">Coba kata kunci lain seperti "Investasi", "Rumah", "Kediri" atau "Desain".</p>
+            </div>
+
+            <nav aria-label="Page navigation" id="paginationNav">
+                <ul class="pagination">
+                    <li class="page-item" id="prevItem">
+                        <a class="page-link" href="#" onclick="changePage('prev'); return false;">Previous</a>
+                    </li>
+                    <li class="page-item active" data-page="1"><a class="page-link" href="#" onclick="renderPage(1); return false;">1</a></li>
+                    <li class="page-item" data-page="2"><a class="page-link" href="#" onclick="renderPage(2); return false;">2</a></li>
+                    <li class="page-item" data-page="3"><a class="page-link" href="#" onclick="renderPage(3); return false;">3</a></li>
+                    <li class="page-item" id="nextItem">
+                        <a class="page-link" href="#" onclick="changePage('next'); return false;">Next</a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </section>
+
+    <section class="py-5" style="background-color: var(--emerald-light);">
+        <div class="container py-4">
+            <div class="row align-items-center">
+                <div class="col-lg-5 mb-4 mb-lg-0 text-center text-lg-start">
+                    <h4 class="text-warning text-uppercase small mb-3" style="letter-spacing: 2px;">Lokasi & Akses</h4>
+                    <h2 class="text-white mb-4">Temukan Kami dengan Mudah</h2>
+                    <div class="d-inline-block bg-white p-3 rounded shadow-lg text-center">
+                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://maps.google.com/?q=The+Hermawan+Village+Kediri" class="qr-img" alt="QR Code Maps">
+                        <p class="mb-0 text-dark small fw-bold mt-2">Scan for Google Maps</p>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div class="ratio ratio-16x9 shadow-lg rounded overflow-hidden border border-secondary">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3952.9673025208795!2d112.03192987500508!3d-7.793286692226693!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e785779d1fbfeb7%3A0xce8989e54fac0a14!2sThe%20Hermawan%20Village!5e0!3m2!1sen!2sid!4v1767516481280!5m2!1sen!2sid" 
+                                class="map-frame" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 text-center" style="background: linear-gradient(rgba(11, 37, 30, 0.8), rgba(11, 37, 30, 0.9)), url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-attachment: fixed;">
+        <div class="container">
+            <h2 class="text-white mb-3">Siap Mewujudkan Rumah Impian?</h2>
+            <p class="lead text-white-50 mb-4">
+                Jangan lewatkan kesempatan memiliki hunian eksklusif di The Hermawan Village. Hubungi kami sekarang untuk penawaran terbaik.
+            </p>
+            <a href="https://wa.me/62895639068080?text=Halo%20Admin,%20saya%20tertarik%20dengan%20properti%20Anda" class="btn btn-gold btn-lg px-5">
+                <i class="bi bi-whatsapp me-2"></i> Hubungi Marketing
+            </a>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 border-top border-secondary mt-auto" style="background-color: #05110e;">
+        <div class="container">
+            <p class="text-muted small mb-0">© 2026 The Hermawan Village. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // --- LOGIC PAGINATION & SEARCH (FIXED PREV/NEXT) ---
+        const searchInput = document.getElementById('blogSearch');
+        const blogItems = document.querySelectorAll('.blog-item');
+        const noResults = document.getElementById('noResults');
+        const paginationNav = document.getElementById('paginationNav');
+        
+        // Settings Pagination
+        const itemsPerPage = 6;
+        let currentPage = 1;
+        const totalPages = Math.ceil(blogItems.length / itemsPerPage);
+
+        // Function Change Page (Prev/Next)
+        function changePage(direction) {
+            if (direction === 'prev' && currentPage > 1) {
+                renderPage(currentPage - 1);
+            } else if (direction === 'next' && currentPage < totalPages) {
+                renderPage(currentPage + 1);
+            }
+        }
+
+        // Function Show Page
+        function renderPage(page) {
+            currentPage = page;
+            
+            // Hide all first
+            blogItems.forEach(item => item.style.display = 'none');
+
+            // Calculate range
+            const start = (page - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+
+            // Show items in range
+            for (let i = start; i < end; i++) {
+                if (blogItems[i]) {
+                    blogItems[i].style.display = 'block';
+                    blogItems[i].classList.add('fade-in');
+                }
+            }
+
+            // Handle Prev/Next Buttons State
+            const prevItem = document.getElementById('prevItem');
+            const nextItem = document.getElementById('nextItem');
+
+            if (page === 1) prevItem.classList.add('disabled');
+            else prevItem.classList.remove('disabled');
+
+            if (page === totalPages) nextItem.classList.add('disabled');
+            else nextItem.classList.remove('disabled');
+
+            // Update Active Number State
+            document.querySelectorAll('.page-item[data-page]').forEach(item => {
+                item.classList.remove('active');
+                if (parseInt(item.dataset.page) === page) item.classList.add('active');
+            });
+            
+            // Scroll smooth to top of grid
+            document.getElementById('blogGrid').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Initialize First Page
+        renderPage(1);
+
+        // Search Listener
+        searchInput.addEventListener('keyup', function() {
+            const filter = searchInput.value.toLowerCase();
+            
+            if (filter.length > 0) {
+                // Search Mode ON -> Hide Pagination
+                paginationNav.style.display = 'none';
+                let visibleCount = 0;
+
+                blogItems.forEach(item => {
+                    const title = item.querySelector('.blog-title').textContent.toLowerCase();
+                    const category = item.querySelector('.blog-category').textContent.toLowerCase();
+                    
+                    if (title.includes(filter) || category.includes(filter)) {
+                        item.style.display = 'block';
+                        item.classList.add('fade-in');
+                        visibleCount++;
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+
+                if (visibleCount === 0) noResults.classList.remove('d-none');
+                else noResults.classList.add('d-none');
+
+            } else {
+                // Search Mode OFF -> Show Pagination & Reset to Page 1
+                paginationNav.style.display = 'flex';
+                noResults.classList.add('d-none');
+                renderPage(1);
+            }
+        });
+
+        // Back to Top Logic
+        const btnBackToTop = document.getElementById("btnBackToTop");
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                btnBackToTop.style.display = "flex";
+            } else {
+                btnBackToTop.style.display = "none";
+            }
+        };
+    </script>
+</body>
+</html>

@@ -1,16 +1,81 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" prefix="og: https://ogp.me/ns#">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Hermawan Village | Hunian Mewah Kediri</title>
     
+    <title>The Hermawan Village | Perumahan Mewah & Asri di Kediri</title>
+    <meta name="description" content="The Hermawan Village, hunian eksklusif di Ngasem, Kediri dengan pemandangan sawah & sungai. Konsep modern tropis, One Gate System, dan fasilitas lengkap.">
+    <meta name="keywords" content="Perumahan Kediri, Rumah Mewah Kediri, The Hermawan Village, Rumah Dijual Ngasem, Properti Kediri, Investasi Rumah Jawa Timur">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="The Hermawan Village Developer">
+    <link rel="canonical" href="https://thehermawanvillage.vercel.app/">
+    <meta name="theme-color" content="#0b251e">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://thehermawanvillage.vercel.app/">
+    <meta property="og:title" content="The Hermawan Village | Hunian Mewah Kediri">
+    <meta property="og:description" content="Temukan hunian impian dengan view alam menenangkan di Kediri. Keamanan 24 Jam & Fasilitas Premium.">
+    <meta property="og:image" content="img/logo.png">
+    <meta property="og:site_name" content="The Hermawan Village">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The Hermawan Village Kediri">
+    <meta name="twitter:description" content="Hunian eksklusif dengan nuansa alam di Kediri. Booking unit Anda sekarang.">
+    <meta name="twitter:image" content="img/logo.png">
+
+    <link rel="icon" type="image/png" href="img/logo.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://images.unsplash.com">
+    <link rel="preconnect" href="https://picture.rumah123.com">
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
-    
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "The Hermawan Village",
+      "image": "img/logo.png",
+      "description": "Exclusive Gated Community in East Java. Perumahan mewah dengan pemandangan sawah dan sungai.",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Jl. Jaya Katwang No.247, Karangrejo",
+        "addressLocality": "Ngasem",
+        "addressRegion": "Kediri",
+        "postalCode": "64182",
+        "addressCountry": "ID"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "-7.8485", 
+        "longitude": "112.0312" 
+      },
+      "url": "https://thehermawanvillage.vercel.app/",
+      "telephone": "+62895639068080",
+      "priceRange": "Rp 400.000.000 - Rp 1.500.000.000",
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ],
+        "opens": "09:00",
+        "closes": "18:00"
+      }
+    }
+    </script>
+
     <style>
         /* --- 1. COLOR PALETTE & GLOBAL FONTS --- */
         :root {
@@ -275,23 +340,24 @@
 
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container-fluid px-4 px-lg-5">
-            <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-                <img src="https://picture.rumah123.com/r123-images/1080x720-fit/customer/1888413/ebd9f9e13a98201965e98013e7196dd6.png?noWatermark" alt="Logo">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="img/logo.png" alt="The Hermawan Village Logo" width="45" height="45">
                 <span style="font-family: 'Playfair Display', serif; color: var(--gold-accent); font-size: 1.1rem; letter-spacing: 1px;">THE HERMAWAN VILLAGE</span>
             </a>
-            <button class="navbar-toggler navbar-dark border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <button class="navbar-toggler navbar-dark border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav ms-auto align-items-center">
-                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#about">Tentang</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#residences">Tipe Rumah</a></li>
-                    <li class="nav-item"><a class="nav-link" href="#facilities">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">Tentang</a></li>
+                    <li class="nav-item"><a class="nav-link" href="properties.html">Tipe Rumah</a></li>
+                    <li class="nav-item"><a class="nav-link" href="fasilitas.html">Fasilitas</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
                     <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
                     
                     <li class="nav-item mt-3 mt-lg-0 ms-lg-3">
-                        <a href="https://wa.me/6281269001900" class="btn btn-outline-gold w-100 w-lg-auto">Hubungi Kami</a>
+                        <a href="https://wa.me/62895639068080" class="btn btn-outline-gold w-100 w-lg-auto">Hubungi Kami</a>
                     </li>
                 </ul>
             </div>
@@ -299,10 +365,10 @@
     </nav>
 
     <div class="floating-container">
-        <a href="#home" id="btnBackToTop" class="btn-float btn-top-float" title="Kembali ke atas">
+        <a href="#home" id="btnBackToTop" class="btn-float btn-top-float" title="Kembali ke atas" aria-label="Back to Top">
             <i class="bi bi-arrow-up"></i>
         </a>
-        <a href="https://wa.me/6281269001900?text=Halo%20Admin,%20saya%20tertarik%20info%20The%20Hermawan%20Village" class="btn-float btn-wa-float" target="_blank" title="Chat WhatsApp">
+        <a href="https://wa.me/62895639068080?text=Halo%20Admin,%20saya%20tertarik%20info%20The%20Hermawan%20Village" class="btn-float btn-wa-float" target="_blank" title="Chat WhatsApp" aria-label="Chat via WhatsApp">
             <i class="bi bi-whatsapp"></i>
         </a>
     </div>
@@ -350,7 +416,7 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-4 mb-lg-0">
-                    <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow border border-secondary" alt="Interior Mewah">
+                    <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=2070&auto=format&fit=crop" class="img-fluid rounded shadow border border-secondary" alt="Interior Mewah The Hermawan Village" loading="lazy" width="600" height="400">
                 </div>
                 <div class="col-lg-6 ps-lg-5">
                     <h4 class="text-warning text-uppercase mb-3 small fw-bold" style="letter-spacing: 2px;">Tentang Kami</h4>
@@ -374,7 +440,7 @@
             <div class="row g-4 mb-5">
                 <div class="col-md-4">
                     <div class="card card-custom h-100 d-flex flex-column">
-                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Tipe Deluxe">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Tipe Rumah Emerald - 2 Kamar Tidur" loading="lazy" width="400" height="250">
                         <div class="card-body p-4 flex-grow-1">
                             <h4 class="card-title text-white">Type Emerald</h4>
                             <p class="text-muted small mb-3">LT 90m² / LB 45m²</p>
@@ -391,7 +457,7 @@
                 <div class="col-md-4">
                     <div class="card card-custom h-100 border border-warning d-flex flex-column">
                         <div class="position-absolute top-0 end-0 bg-warning text-dark px-3 py-1 fw-bold shadow">Favorite</div>
-                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Tipe Executive">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" class="card-img-top" alt="Tipe Rumah Sapphire - 3 Kamar Tidur" loading="lazy" width="400" height="250">
                         <div class="card-body p-4 flex-grow-1">
                             <h4 class="card-title text-white">Type Sapphire</h4>
                             <p class="text-muted small mb-3">LT 105m² / LB 60m²</p>
@@ -407,7 +473,7 @@
                 </div>
                 <div class="col-md-4">
                     <div class="card card-custom h-100 d-flex flex-column">
-                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop" class="card-img-top" alt="Tipe Luxury">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=2053&auto=format&fit=crop" class="card-img-top" alt="Tipe Rumah Diamond - 4 Kamar Tidur" loading="lazy" width="400" height="250">
                         <div class="card-body p-4 flex-grow-1">
                             <h4 class="card-title text-white">Type Diamond</h4>
                             <p class="text-muted small mb-3">LT 120m² / LB 90m²</p>
@@ -437,7 +503,7 @@
             <div class="row g-4">
                 <div class="col-md-6 col-lg-3">
                     <div class="facility-card shadow-lg">
-                        <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?q=80&w=2070&auto=format&fit=crop" alt="Main Gate">
+                        <img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?q=80&w=2070&auto=format&fit=crop" alt="Main Gate The Hermawan Village" loading="lazy" width="300" height="300">
                         <div class="facility-overlay">
                             <h5 class="text-white mb-1">Main Gate</h5>
                             <small class="text-warning">Megah & Eksklusif</small>
@@ -446,7 +512,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="facility-card shadow-lg">
-                        <img src="https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2065&auto=format&fit=crop" alt="Green Park">
+                        <img src="https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2065&auto=format&fit=crop" alt="Green Park Taman Hijau" loading="lazy" width="300" height="300">
                         <div class="facility-overlay">
                             <h5 class="text-white mb-1">Green Park</h5>
                             <small class="text-warning">Taman Hijau Asri</small>
@@ -455,7 +521,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="facility-card shadow-lg">
-                        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?q=80&w=2070&auto=format&fit=crop" alt="Mosque">
+                        <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?q=80&w=2070&auto=format&fit=crop" alt="Masjid Perumahan" loading="lazy" width="300" height="300">
                         <div class="facility-overlay">
                             <h5 class="text-white mb-1">Masjid Jami'</h5>
                             <small class="text-warning">Pusat Ibadah</small>
@@ -464,7 +530,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3">
                     <div class="facility-card shadow-lg">
-                        <img src="https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2070&auto=format&fit=crop" alt="Playground">
+                        <img src="https://picture.rumah123.com/r123-images/980x980-inside/customer/1888413/d436c98ef61b5e0fc984e5216a976a3f.jpg?q=80&w=2070&auto=format&fit=crop" alt="Kids Playground" loading="lazy" width="300" height="300">
                         <div class="facility-overlay">
                             <h5 class="text-white mb-1">Kids Playground</h5>
                             <small class="text-warning">Area Bermain Anak</small>
@@ -495,7 +561,7 @@
             <div class="row g-5">
                 <div class="col-lg-5">
                     <div class="d-flex align-items-center mb-4">
-                        <img src="https://picture.rumah123.com/r123-images/1080x720-fit/customer/1888413/ebd9f9e13a98201965e98013e7196dd6.png?noWatermark" alt="Logo" style="height: 40px;" class="me-3">
+                        <img src="img/logo.png" alt="Logo The Hermawan Village" style="height: 40px;" class="me-3" loading="lazy">
                         <h3 class="mb-0 text-warning">The Hermawan Village</h3>
                     </div>
                     
@@ -518,7 +584,7 @@
                         <i class="bi bi-telephone-fill text-warning fs-4 me-3"></i>
                         <div>
                             <h6 class="fw-bold text-white mb-1">Telepon / WhatsApp</h6>
-                            <p class="text-muted mb-0 small">0812-6900-1900</p>
+                            <p class="text-muted mb-0 small">0895-6390-68080</p>
                         </div>
                     </div>
 
@@ -533,10 +599,10 @@
                     <div class="border-top border-secondary pt-4">
                         <h6 class="text-white mb-3">Ikuti Media Sosial Kami</h6>
                         <div class="d-flex">
-                            <a href="#" class="social-link"><i class="bi bi-instagram"></i></a>
-                            <a href="#" class="social-link"><i class="bi bi-facebook"></i></a>
-                            <a href="#" class="social-link"><i class="bi bi-tiktok"></i></a>
-                            <a href="#" class="social-link"><i class="bi bi-youtube"></i></a>
+                            <a href="#" class="social-link" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                            <a href="#" class="social-link" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                            <a href="#" class="social-link" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                            <a href="#" class="social-link" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
                         </div>
                     </div>
                 </div>
@@ -593,7 +659,7 @@
             const name = document.getElementById('waName').value;
             const subject = document.getElementById('waSubject').value;
             const message = document.getElementById('waMessage').value;
-            const phoneNumber = "6281269001900"; 
+            const phoneNumber = "62895639068080"; 
             
             const text = `Halo Admin The Hermawan Village,%0A%0ASaya *${name}*.%0ASaya tertarik mengenai: *${subject}*.%0A%0ACatatan:%0A${message}%0A%0ATerima kasih.`;
             window.open(`https://wa.me/${phoneNumber}?text=${text}`, '_blank');
